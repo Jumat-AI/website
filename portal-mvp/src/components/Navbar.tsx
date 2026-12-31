@@ -25,7 +25,7 @@ export function Navbar() {
               </span>
             </a>
 
-            <div className="hidden md:flex items-center gap-1.5 ml-4 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-400 font-medium">
+            <div className="hidden xl:flex items-center gap-1.5 ml-4 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-400 font-medium">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               Sesi Rutin Tiap Jumat 14:00 WIB
             </div>
@@ -50,6 +50,14 @@ export function Navbar() {
               className="text-sm text-zinc-300 hover:text-white transition-colors"
             >
               Ajukan Topik
+            </a>
+            <a
+              href={COMMUNITY_INFO.links.projectsHub}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm text-zinc-300 hover:text-white transition-colors"
+            >
+              Proyek
             </a>
             <a
               href="#komunitas"
@@ -115,6 +123,15 @@ export function Navbar() {
             className="block text-sm text-zinc-300 hover:text-white py-1"
           >
             Ajukan Topik (Call for Speaker)
+          </a>
+          <a
+            href={COMMUNITY_INFO.links.projectsHub}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setIsOpen(false)}
+            className="block text-sm text-zinc-300 hover:text-white py-1"
+          >
+            Proyek Komunitas
           </a>
           <a
             href="#komunitas"

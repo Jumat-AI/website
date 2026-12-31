@@ -1,5 +1,5 @@
 import React from "react";
-import { MessageSquare, Send, ArrowUpRight } from "lucide-react";
+import { MessageSquare, Send, ArrowUpRight, Rocket } from "lucide-react";
 import { COMMUNITY_INFO } from "@/data/community";
 import { YoutubeIcon, GithubIcon, DiscordIcon } from "./SocialIcons";
 
@@ -54,6 +54,18 @@ export function CommunitySection() {
       borderColor: "border-zinc-700",
       url: COMMUNITY_INFO.links.githubOrg,
       badge: "Open Source",
+      cta: "Buka GitHub",
+    },
+    {
+      title: "Proyek Komunitas",
+      description: "Showcase aplikasi dan eksperimen AI karya anggota yang bisa langsung dicoba.",
+      icon: Rocket,
+      color: "text-purple-400",
+      bgColor: "bg-purple-500/10",
+      borderColor: "border-purple-500/20",
+      url: COMMUNITY_INFO.links.projectsHub,
+      badge: "Showcase",
+      cta: "Lihat Proyek",
     },
   ];
 
@@ -104,7 +116,7 @@ export function CommunitySection() {
                 </div>
 
                 <div className="pt-5 mt-5 border-t border-zinc-800/80 flex items-center justify-between text-xs font-medium text-cyan-400 group-hover:text-cyan-300 transition">
-                  <span>Bergabung Sekarang</span>
+                  <span>{channel.cta ?? "Bergabung Sekarang"}</span>
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
               </a>

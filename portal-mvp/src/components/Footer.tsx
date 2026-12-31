@@ -47,6 +47,14 @@ export function Footer() {
               FAQ
             </a>
             <a
+              href={COMMUNITY_INFO.links.projectsHub}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition"
+            >
+              Proyek Komunitas
+            </a>
+            <a
               href={COMMUNITY_INFO.links.githubOrg}
               target="_blank"
               rel="noopener noreferrer"

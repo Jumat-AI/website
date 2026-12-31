@@ -42,7 +42,8 @@ export const COMMUNITY_INFO = {
     telegramGroup: "https://t.me/jumat_ai_id",
     discordServer: "https://discord.gg/dummy-jumat-ai",
     youtubeChannel: "https://www.youtube.com/@jumat-ai-id",
-    githubOrg: "https://github.com/jumat-ai-id",
+    githubOrg: "https://github.com/Jumat-AI",
+    projectsHub: "https://projects.jumat.ai.id",
     callForSpeakersForm: "https://forms.gle/dummy-cfs-jumat-ai",
   },
   stats: [
