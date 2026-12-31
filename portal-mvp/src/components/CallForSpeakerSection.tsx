@@ -1,8 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import { Mic, Send, CheckCircle2, ArrowRight, BookOpen, Users2, Trophy } from "lucide-react";
+import { CFS_CATEGORIES, CFS_LIMITS } from "@/data/cfs";
 import { COMMUNITY_INFO } from "@/data/community";
+import { TurnstileWidget } from "./TurnstileWidget";
+
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+const GENERIC_ERROR = "Usulan belum terkirim. Periksa koneksi Anda, lalu coba lagi.";
+const TURNSTILE_ERROR =
+  "Verifikasi anti-bot gagal dimuat. Salin isian Anda, matikan pemblokir iklan, lalu muat ulang halaman.";
 
 export function CallForSpeakerSection() {
   const [formData, setFormData] = useState({
@@ -13,12 +20,44 @@ export function CallForSpeakerSection() {
     summary: "",
     linkedin: "",
   });
+  const [hpField, setHpField] = useState(""); // honeypot
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileKey, setTurnstileKey] = useState(0);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleTurnstileError = useCallback(() => setError(TURNSTILE_ERROR), []);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate submission for MVP
-    setSubmitted(true);
+    if (submitting) return;
+
+    setSubmitting(true);
+    setError("");
+
+    let failure = "";
+    try {
+      const { linkedin, ...fields } = formData;
+      const response = await fetch("/api/cfs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...fields, profileUrl: linkedin, hpField, turnstileToken }),
+      });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !result?.ok) failure = result?.error ?? GENERIC_ERROR;
+    } catch {
+      failure = GENERIC_ERROR;
+    }
+
+    setSubmitting(false);
+    setTurnstileToken("");
+    if (failure) {
+      setError(failure);
+      setTurnstileKey((key) => key + 1);
+    } else {
+      setSubmitted(true);
+    }
   };
 
   return (
@@ -128,7 +167,7 @@ export function CallForSpeakerSection() {
                   <div className="border-b border-zinc-800 pb-4 mb-4">
                     <h3 className="text-lg font-bold text-white">Formulir Pengajuan Pemateri</h3>
                     <p className="text-xs text-zinc-400 mt-1">
-                      Isi data singkat berikut. Tim kami akan merespons dalam 1-2 hari kerja.
+                      Isi data singkat berikut. Tim kami akan merespons dalam 1 minggu.
                     </p>
                   </div>
 
@@ -140,6 +179,7 @@ export function CallForSpeakerSection() {
                       <input
                         type="text"
                         required
+                        maxLength={CFS_LIMITS.name}
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="Contoh: Rian Pratama"
@@ -154,6 +194,7 @@ export function CallForSpeakerSection() {
                       <input
                         type="email"
                         required
+                        maxLength={CFS_LIMITS.email}
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="rian@example.com"
@@ -172,13 +213,11 @@ export function CallForSpeakerSection() {
                         onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                         className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-cyan-500 transition"
                       >
-                        <option value="LLM">LLM & Prompting</option>
-                        <option value="Agentic AI">Agentic AI & Workflow</option>
-                        <option value="RAG">RAG & Vector Database</option>
-                        <option value="Computer Vision">Computer Vision</option>
-                        <option value="MLOps">MLOps & Deployment</option>
-                        <option value="Research">Research & Papers</option>
-                        <option value="Generative AI">Generative Media & Design</option>
+                        {CFS_CATEGORIES.map((item) => (
+                          <option key={item.value} value={item.value}>
+                            {item.label}
+                          </option>
+                        ))}
                       </select>
                     </div>
 
@@ -188,6 +227,7 @@ export function CallForSpeakerSection() {
                       </label>
                       <input
                         type="url"
+                        maxLength={CFS_LIMITS.profileUrl}
                         value={formData.linkedin}
                         onChange={(e) => setFormData({ ...formData, linkedin: e.target.value })}
                         placeholder="https://linkedin.com/in/..."
@@ -203,6 +243,7 @@ export function CallForSpeakerSection() {
                     <input
                       type="text"
                       required
+                      maxLength={CFS_LIMITS.topic}
                       value={formData.topic}
                       onChange={(e) => setFormData({ ...formData, topic: e.target.value })}
                       placeholder="Misal: Membangun Voice Agent Realtime Menggunakan WebRTC"
@@ -217,6 +258,7 @@ export function CallForSpeakerSection() {
                     <textarea
                       rows={3}
                       required
+                      maxLength={CFS_LIMITS.summary}
                       value={formData.summary}
                       onChange={(e) => setFormData({ ...formData, summary: e.target.value })}
                       placeholder="Jelaskan secara ringkas apa saja poin yang akan dipelajari oleh audiens..."
@@ -224,13 +266,45 @@ export function CallForSpeakerSection() {
                     />
                   </div>
 
+                  {/* Honeypot anti-bot: tersembunyi dari pengunjung */}
+                  <div className="absolute -left-[9999px]" aria-hidden="true">
+                    <input
+                      type="text"
+                      name="hp_field"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={hpField}
+                      onChange={(e) => setHpField(e.target.value)}
+                    />
+                  </div>
+
+                  {TURNSTILE_SITE_KEY && (
+                    <TurnstileWidget
+                      key={turnstileKey}
+                      siteKey={TURNSTILE_SITE_KEY}
+                      onToken={setTurnstileToken}
+                      onError={handleTurnstileError}
+                    />
+                  )}
+
+                  <p className="text-xs text-zinc-500">
+                    Nama dan email Anda hanya digunakan tim kurator untuk meninjau usulan dan menghubungi Anda.
+                  </p>
+
+                  {error && (
+                    <p role="alert" className="text-sm text-red-400">
+                      {error}
+                    </p>
+                  )}
+
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-purple-600/20 transition-all hover:scale-102"
+                      disabled={submitting || Boolean(TURNSTILE_SITE_KEY && !turnstileToken)}
+                      className="disabled:opacity-60 disabled:cursor-not-allowed w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-purple-600/20 transition-all hover:scale-102"
                     >
                       <Send className="w-4 h-4" />
-                      Kirimkan Usulan Topik
+                      {submitting ? "Mengirim..." : "Kirimkan Usulan Topik"}
                     </button>
                   </div>
                 </form>
