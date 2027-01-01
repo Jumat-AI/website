@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { Sparkles, Menu, X, ArrowUpRight, Calendar } from "lucide-react";
 import { COMMUNITY_INFO } from "@/data/community";
 
@@ -13,7 +14,7 @@ export function Navbar() {
         <div className="flex items-center justify-between h-16">
           {/* Logo & Brand */}
           <div className="flex items-center gap-3">
-            <a href="#" className="flex items-center gap-2 group">
+            <Link href="/" className="flex items-center gap-2 group">
               <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 via-indigo-500 to-purple-500 p-0.5 shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
                 <div className="w-full h-full bg-zinc-950 rounded-[10px] flex items-center justify-center">
                   <Sparkles className="w-4 h-4 text-cyan-400" />
@@ -23,7 +24,7 @@ export function Navbar() {
                 jumat<span className="text-cyan-400">.ai</span>
                 <span className="text-zinc-500">.id</span>
               </span>
-            </a>
+            </Link>
 
             <div className="hidden xl:flex items-center gap-1.5 ml-4 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-400 font-medium">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -33,24 +34,24 @@ export function Navbar() {
 
           {/* Desktop Nav Items */}
           <div className="hidden md:flex items-center gap-6">
-            <a
-              href="#sesi-terdekat"
+            <Link
+              href="/#sesi-terdekat"
               className="text-sm text-zinc-300 hover:text-white transition-colors"
             >
               Sesi Terdekat
-            </a>
-            <a
-              href="#arsip"
+            </Link>
+            <Link
+              href="/#arsip"
               className="text-sm text-zinc-300 hover:text-white transition-colors"
             >
               Arsip Materi
-            </a>
-            <a
-              href="#call-for-speakers"
+            </Link>
+            <Link
+              href="/ajukan-topik"
               className="text-sm text-zinc-300 hover:text-white transition-colors"
             >
               Ajukan Topik
-            </a>
+            </Link>
             <a
               href={COMMUNITY_INFO.links.projectsHub}
               target="_blank"
@@ -59,18 +60,18 @@ export function Navbar() {
             >
               Proyek
             </a>
-            <a
-              href="#komunitas"
+            <Link
+              href="/#komunitas"
               className="text-sm text-zinc-300 hover:text-white transition-colors"
             >
               Komunitas
-            </a>
-            <a
-              href="#faq"
+            </Link>
+            <Link
+              href="/#faq"
               className="text-sm text-zinc-300 hover:text-white transition-colors"
             >
               FAQ
-            </a>
+            </Link>
 
             <a
               href={COMMUNITY_INFO.links.whatsappGroup}
@@ -103,27 +104,27 @@ export function Navbar() {
             <Calendar className="w-3.5 h-3.5" />
             Sesi Rutin Tiap Jumat 14:00 WIB
           </div>
-          <a
-            href="#sesi-terdekat"
+          <Link
+            href="/#sesi-terdekat"
             onClick={() => setIsOpen(false)}
             className="block text-sm text-zinc-300 hover:text-white py-1"
           >
             Sesi Terdekat
-          </a>
-          <a
-            href="#arsip"
+          </Link>
+          <Link
+            href="/#arsip"
             onClick={() => setIsOpen(false)}
             className="block text-sm text-zinc-300 hover:text-white py-1"
           >
             Arsip Materi
-          </a>
-          <a
-            href="#call-for-speakers"
+          </Link>
+          <Link
+            href="/ajukan-topik"
             onClick={() => setIsOpen(false)}
             className="block text-sm text-zinc-300 hover:text-white py-1"
           >
             Ajukan Topik (Call for Speaker)
-          </a>
+          </Link>
           <a
             href={COMMUNITY_INFO.links.projectsHub}
             target="_blank"
@@ -133,20 +134,20 @@ export function Navbar() {
           >
             Proyek Komunitas
           </a>
-          <a
-            href="#komunitas"
+          <Link
+            href="/#komunitas"
             onClick={() => setIsOpen(false)}
             className="block text-sm text-zinc-300 hover:text-white py-1"
           >
             Komunitas & Saluran
-          </a>
-          <a
-            href="#faq"
+          </Link>
+          <Link
+            href="/#faq"
             onClick={() => setIsOpen(false)}
             className="block text-sm text-zinc-300 hover:text-white py-1"
           >
             Pertanyaan Umum (FAQ)
-          </a>
+          </Link>
 
           <div className="pt-2">
             <a

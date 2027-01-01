@@ -61,7 +61,7 @@ export function CallForSpeakerSection() {
   };
 
   return (
-    <section id="call-for-speakers" className="py-20 relative bg-zinc-950/80 border-t border-zinc-800">
+    <section id="call-for-speakers" className="py-20 relative bg-zinc-950/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Column: Context & Guidelines */}
@@ -71,12 +71,12 @@ export function CallForSpeakerSection() {
               Call for Speakers
             </div>
 
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-snug">
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-snug">
               Punya Pengalaman atau Proyek AI?{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">
                 Mari Berbagi di Jumat Depan!
               </span>
-            </h2>
+            </h1>
 
             <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
               Jumat.AI adalah wadah terbuka bagi siapa pun—baik engineer berpengalaman, peneliti, founder startup, hingga mahasiswa yang baru mengeksplorasi AI—untuk bertukar ide dalam suasana yang hangat dan kasual.

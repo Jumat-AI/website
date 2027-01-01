@@ -2,7 +2,6 @@ import { Navbar } from "@/components/Navbar";
 import { HeroSession } from "@/components/HeroSession";
 import { StatsSection } from "@/components/StatsSection";
 import { ArchiveSection } from "@/components/ArchiveSection";
-import { CallForSpeakerSection } from "@/components/CallForSpeakerSection";
 import { CommunitySection } from "@/components/CommunitySection";
 import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
@@ -15,7 +14,6 @@ export default function Home() {
         <HeroSession />
         <StatsSection />
         <ArchiveSection />
-        <CallForSpeakerSection />
         <CommunitySection />
         <FaqSection />
       </main>

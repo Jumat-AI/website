@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { Sparkles, Heart } from "lucide-react";
 import { COMMUNITY_INFO } from "@/data/community";
 
@@ -31,21 +32,21 @@ export function Footer() {
 
           {/* Quick Links */}
           <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-zinc-400">
-            <a href="#sesi-terdekat" className="hover:text-white transition">
+            <Link href="/#sesi-terdekat" className="hover:text-white transition">
               Sesi Terdekat
-            </a>
-            <a href="#arsip" className="hover:text-white transition">
+            </Link>
+            <Link href="/#arsip" className="hover:text-white transition">
               Arsip Materi
-            </a>
-            <a href="#call-for-speakers" className="hover:text-white transition">
+            </Link>
+            <Link href="/ajukan-topik" className="hover:text-white transition">
               Call for Speakers
-            </a>
-            <a href="#komunitas" className="hover:text-white transition">
+            </Link>
+            <Link href="/#komunitas" className="hover:text-white transition">
               Kanal Komunitas
-            </a>
-            <a href="#faq" className="hover:text-white transition">
+            </Link>
+            <Link href="/#faq" className="hover:text-white transition">
               FAQ
-            </a>
+            </Link>
             <a
               href={COMMUNITY_INFO.links.projectsHub}
               target="_blank"

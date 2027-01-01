@@ -440,6 +440,6 @@ export const FAQS = [
   },
   {
     q: "Saya ingin sharing atau mengajukan topik, bagaimana caranya?",
-    a: "Sangat kami sambut! Anda bisa mengisi formulir 'Call for Speakers' yang ada di portal ini. Sesi dirancang santai dalam bentuk sharing pengalaman, live demo, atau eksplorasi bersama.",
+    a: "Sangat kami sambut! Anda bisa mengisi formulir di halaman 'Ajukan Topik' (jumat.ai.id/ajukan-topik). Sesi dirancang santai dalam bentuk sharing pengalaman, live demo, atau eksplorasi bersama.",
   },
 ];
