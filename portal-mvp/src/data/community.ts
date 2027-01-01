@@ -44,7 +44,6 @@ export const COMMUNITY_INFO = {
     youtubeChannel: "https://www.youtube.com/@jumat-ai-id",
     githubOrg: "https://github.com/Jumat-AI",
     projectsHub: "https://projects.jumat.ai.id",
-    callForSpeakersForm: "https://forms.gle/dummy-cfs-jumat-ai",
   },
   stats: [
     { label: "Total Pertemuan", value: "20 Sesi" },

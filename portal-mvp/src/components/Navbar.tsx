@@ -123,7 +123,7 @@ export function Navbar() {
             onClick={() => setIsOpen(false)}
             className="block text-sm text-zinc-300 hover:text-white py-1"
           >
-            Ajukan Topik (Call for Speaker)
+            Ajukan Topik
           </Link>
           <a
             href={COMMUNITY_INFO.links.projectsHub}

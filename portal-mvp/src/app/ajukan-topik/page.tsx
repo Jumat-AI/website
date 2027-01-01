@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 
 const title = "Ajukan Topik — Jumat.AI.ID";
 const description =
-  "Formulir pengajuan pemateri dan topik untuk sesi sharing mingguan komunitas Jumat.AI.";
+  "Usulkan topik atau ajukan diri sebagai pemateri untuk sesi sharing mingguan komunitas Jumat.AI.";
 
 export const metadata: Metadata = {
   title,

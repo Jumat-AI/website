@@ -39,7 +39,7 @@ export function Footer() {
               Arsip Materi
             </Link>
             <Link href="/ajukan-topik" className="hover:text-white transition">
-              Call for Speakers
+              Ajukan Topik
             </Link>
             <Link href="/#komunitas" className="hover:text-white transition">
               Kanal Komunitas
